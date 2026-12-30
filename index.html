@@ -349,76 +349,89 @@
     </header>
 
     <section id="home">
-      <div class="section-heading">
-        <h2>Сегодня</h2>
+  <div class="card" style="background:linear-gradient(135deg,#fff5fb,#f5efff)">
+    <div class="channel-card">
+      <div class="channel-avatar" aria-hidden="true">К</div>
+      <div class="channel-info">
+        <strong id="channel-label">Канал не добавлен</strong>
+        <p class="muted">Бот не подключён · базовые функции доступны</p>
       </div>
+    </div>
 
-      <div class="card channel-card">
-        <div class="channel-avatar" aria-hidden="true">К</div>
-        <div class="channel-info">
-          <strong id="channel-label">Канал не добавлен</strong>
-          <p class="muted">Подключение без прав администратора</p>
-        </div>
-      </div>
+    <details style="margin-top:12px">
+      <summary style="color:var(--purple);font-size:14px;cursor:pointer">
+        Изменить канал
+      </summary>
+      <form id="channel-form" style="margin-top:12px">
+        <label>
+          Публичное имя канала
+          <input name="channel" type="text" maxlength="33"
+                 placeholder="@my_channel" pattern="@?[A-Za-z0-9_]{1,32}"
+                 autocomplete="off" required>
+        </label>
+        <button type="submit" class="secondary-button">Сохранить канал</button>
+      </form>
+      <p class="muted" style="margin:10px 0 0">
+        Сохраняется только имя канала. Права администратора не нужны.
+      </p>
+    </details>
+  </div>
 
-      <div class="summary">
-        <div class="card">
-          <strong id="draft-count">0</strong>
-          <span class="muted">Черновики</span>
-        </div>
-        <div class="card">
-          <strong id="due-total">0 ₽</strong>
-          <span class="muted">Ожидается</span>
-        </div>
-      </div>
+  <button type="button" class="primary-button" id="new-post-button">
+    ✦ Создать пост с ИИ
+  </button>
+  <p class="muted" style="margin:7px 2px 16px">
+    Пока кнопка открывает редактор черновика: ИИ ещё не подключён.
+  </p>
 
-      <button type="button" class="primary-button" id="new-post-button">
-        Создать пост
+  <div class="card">
+    <div class="section-heading">
+      <h3>Статистика канала</h3>
+      <button type="button" class="text-button" data-open-page="stats">
+        Подробнее
       </button>
+    </div>
 
-      <div class="card">
-        <form id="channel-form">
-          <label>
-            Публичное имя канала
-            <input
-              name="channel"
-              type="text"
-              maxlength="33"
-              placeholder="@my_channel"
-              pattern="@?[A-Za-z0-9_]{1,32}"
-              autocomplete="off"
-              required>
-          </label>
-          <button type="submit" class="secondary-button">
-            Сохранить канал
-          </button>
-        </form>
-        <p class="muted" style="margin: 12px 0 0">
-          Здесь сохраняется только имя канала. Бот не получает доступ к управлению.
-        </p>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <div style="padding:12px;border-radius:14px;background:#faf5ff">
+        <strong style="display:block;font-size:22px">—</strong>
+        <span class="muted">Подписчики</span>
       </div>
+      <div style="padding:12px;border-radius:14px;background:#fff3fa">
+        <strong style="display:block;font-size:22px">—</strong>
+        <span class="muted">Просмотры</span>
+      </div>
+    </div>
+    <p class="muted" style="margin:10px 0 0">
+      Данные Telegram пока не подключены.
+    </p>
+  </div>
 
-      <div class="card">
-        <div class="section-heading">
-          <h3>Последние черновики</h3>
-          <button type="button" class="text-button" data-open-page="posts">
-            Все посты
-          </button>
-        </div>
-        <div id="home-draft-list" class="list"></div>
-      </div>
+  <div class="card">
+    <div class="section-heading">
+      <h3>Последние черновики</h3>
+      <button type="button" class="text-button" data-open-page="posts">
+        Все посты
+      </button>
+    </div>
+    <p class="muted" style="margin-bottom:8px">
+      Всего черновиков: <strong id="draft-count">0</strong>
+    </p>
+    <div id="home-draft-list" class="list"></div>
+  </div>
 
-      <div class="card">
-        <div class="section-heading">
-          <h3>Статистика</h3>
-          <button type="button" class="text-button" data-open-page="stats">
-            Открыть
-          </button>
-        </div>
-        <p class="muted" style="margin-bottom: 0">
-          Источник статистики пока не подключён.
-        </p>
-      </div>
+  <div class="card">
+    <div class="section-heading">
+      <h3>Рекламные сделки</h3>
+      <button type="button" class="text-button" data-open-page="money">
+        Все сделки
+      </button>
+    </div>
+    <div style="padding:12px;border-radius:14px;background:#faf5ff">
+      <strong id="due-total" style="display:block;font-size:22px">0 ₽</strong>
+      <span class="muted">Ожидается по неоплаченным сделкам</span>
+    </div>
+  </div>
     </section>
 
     <section id="posts" hidden>
