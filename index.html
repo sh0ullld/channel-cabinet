@@ -337,13 +337,33 @@
       min-height: 20px;
       margin: 12px 2px 0;
     }
+
+    nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  line-height: 1.2;
+}
+
+nav button svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
   </style>
 </head>
 
 <body>
   <main>
     <header class="header">
-      <span class="badge">Прототип · без админских прав</span>
+      <span class="badge">Бот не имеет прав администратора · полная статистика недоступна</span>
       <h1>Кабинет канала</h1>
       <p class="muted">Посты, статистика и сделки — в одном месте</p>
     </header>
@@ -527,10 +547,34 @@
   </main>
 
   <nav aria-label="Разделы кабинета">
-    <button type="button" data-page="home" aria-current="page">Сегодня</button>
-    <button type="button" data-page="posts">Посты</button>
-    <button type="button" data-page="stats">Статистика</button>
-    <button type="button" data-page="money">Сделки</button>
+  <button type="button" data-page="home" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/>
+    </svg>
+    <span>Главная</span>
+  </button>
+
+  <button type="button" data-page="posts">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>
+    </svg>
+    <span>Посты</span>
+  </button>
+
+  <button type="button" data-page="stats">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 4v16h16M8 16v-4M12 16V9M16 16V6"/>
+    </svg>
+    <span>Статистика</span>
+  </button>
+
+  <button type="button" data-page="money">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="7" width="18" height="13" rx="2"/>
+      <path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18M12 11v3"/>
+    </svg>
+    <span>Сделки</span>
+  </button>
   </nav>
 
   <script>
