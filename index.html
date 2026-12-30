@@ -2,17 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>Кабинет канала</title>
 
   <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     :root {
       color-scheme: light;
@@ -30,19 +27,11 @@
       min-height: 100dvh;
       color: var(--ink);
       background: #ffffff;
-      font: 16px/1.45 system-ui, -apple-system, BlinkMacSystemFont,
-        "Segoe UI", sans-serif;
+      font: 16px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    button,
-    input,
-    textarea {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
 
     main {
       width: min(100%, 640px);
@@ -52,9 +41,7 @@
       padding: 20px 16px calc(100px + env(safe-area-inset-bottom));
     }
 
-    .header {
-      margin-bottom: 22px;
-    }
+    .header { margin-bottom: 22px; }
 
     .badge {
       display: inline-flex;
@@ -70,35 +57,11 @@
       font-weight: 700;
     }
 
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    h1 {
-      margin-bottom: 6px;
-      font-size: 28px;
-      line-height: 1.15;
-      letter-spacing: -0.5px;
-    }
-
-    h2 {
-      margin-bottom: 14px;
-      font-size: 20px;
-      line-height: 1.25;
-    }
-
-    h3 {
-      margin-bottom: 8px;
-      font-size: 16px;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 14px;
-    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 6px; font-size: 28px; line-height: 1.15; letter-spacing: -0.5px; }
+    h2 { margin-bottom: 14px; font-size: 20px; line-height: 1.25; }
+    h3 { margin-bottom: 8px; font-size: 16px; }
+    .muted { color: var(--muted); font-size: 14px; }
 
     .card {
       margin: 14px 0;
@@ -109,11 +72,7 @@
       box-shadow: 0 5px 20px #3520440a;
     }
 
-    .channel-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .channel-card { display: flex; align-items: center; gap: 12px; }
 
     .channel-avatar {
       display: grid;
@@ -128,18 +87,9 @@
       font-weight: 800;
     }
 
-    .channel-info {
-      min-width: 0;
-    }
-
-    .channel-info strong {
-      display: block;
-      overflow-wrap: anywhere;
-    }
-
-    .channel-info .muted {
-      margin: 3px 0 0;
-    }
+    .channel-info { min-width: 0; }
+    .channel-info strong { display: block; overflow-wrap: anywhere; }
+    .channel-info .muted { margin: 3px 0 0; }
 
     .summary {
       display: grid;
@@ -148,23 +98,9 @@
       margin: 14px 0;
     }
 
-    .summary .card {
-      margin: 0;
-    }
-
-    .summary strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 21px;
-      overflow-wrap: anywhere;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .summary .card { margin: 0; }
+    .summary strong { display: block; margin-bottom: 4px; font-size: 21px; overflow-wrap: anywhere; }
+    .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
     .text-button {
       padding: 5px 0;
@@ -175,20 +111,10 @@
       font-weight: 700;
     }
 
-    form {
-      display: grid;
-      gap: 12px;
-    }
+    form { display: grid; gap: 12px; }
+    label { display: grid; gap: 6px; font-size: 14px; font-weight: 650; }
 
-    label {
-      display: grid;
-      gap: 6px;
-      font-size: 14px;
-      font-weight: 650;
-    }
-
-    input,
-    textarea {
+    input, textarea {
       width: 100%;
       min-width: 0;
       padding: 11px 12px;
@@ -199,16 +125,12 @@
       color: var(--ink);
     }
 
-    input:focus,
-    textarea:focus {
+    input:focus, textarea:focus {
       border-color: #a978dc;
       box-shadow: 0 0 0 3px #ead8fb;
     }
 
-    textarea {
-      min-height: 130px;
-      resize: vertical;
-    }
+    textarea { min-height: 130px; resize: vertical; }
 
     .primary-button {
       width: 100%;
@@ -241,53 +163,30 @@
       font-weight: 700;
     }
 
-    .notice-box {
-      padding: 14px;
-      border: 1px solid #f0e5f7;
-      border-radius: 15px;
-      background: #fcf9ff;
+    .notice-box { padding: 14px; border: 1px solid #f0e5f7; border-radius: 15px; background: #fcf9ff; }
+    .notice-box p:last-child { margin-bottom: 0; }
+
+    .list { margin-top: 10px; }
+    .entry { padding: 13px 0; border-top: 1px solid var(--line); }
+    .entry:first-child { border-top: 0; }
+    .entry p { margin-bottom: 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .entry-meta { margin: 0 0 9px; color: var(--muted); font-size: 13px; }
+    .entry-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .empty-state { padding: 6px 0; color: var(--muted); font-size: 14px; }
+
+    .draft-photo {
+      display: block;
+      max-width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin: 8px 0;
     }
 
-    .notice-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .list {
-      margin-top: 10px;
-    }
-
-    .entry {
-      padding: 13px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .entry:first-child {
-      border-top: 0;
-    }
-
-    .entry p {
-      margin-bottom: 10px;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-
-    .entry-meta {
-      margin: 0 0 9px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .entry-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .empty-state {
-      padding: 6px 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    #emoji-panel { min-width: 0; }
+    emoji-picker { display: block; width: 100%; --num-columns: 6; }
+    #emoji-status, #draft-status { margin: 0; }
+    #draft-status:empty, #emoji-status:empty { display: none; }
 
     nav {
       position: fixed;
@@ -313,50 +212,31 @@
       color: #786e82;
       font-size: 13px;
       font-weight: 650;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      line-height: 1.2;
     }
 
-    nav button[aria-current="page"] {
-      background: #f5edfb;
-      color: #753bea;
+    nav button[aria-current="page"] { background: #f5edfb; color: #753bea; }
+
+    nav button svg {
+      display: block;
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    [hidden] {
-      display: none !important;
-    }
-
-    :focus-visible {
-      outline: 3px solid #32124d;
-      outline-offset: 2px;
-    }
-
-    nav button:focus-visible {
-      outline-color: #753bea;
-    }
-
-    #notice {
-      min-height: 20px;
-      margin: 12px 2px 0;
-    }
-
-    nav button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  line-height: 1.2;
-}
-
-nav button svg {
-  display: block;
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid #32124d; outline-offset: 2px; }
+    nav button:focus-visible { outline-color: #753bea; }
+    #notice { min-height: 20px; margin: 12px 2px 0; }
   </style>
 </head>
 
@@ -369,89 +249,76 @@ nav button svg {
     </header>
 
     <section id="home">
-  <div class="card" style="background:linear-gradient(135deg,#fff5fb,#f5efff)">
-    <div class="channel-card">
-      <div class="channel-avatar" aria-hidden="true">К</div>
-      <div class="channel-info">
-        <strong id="channel-label">Канал не добавлен</strong>
-        <p class="muted">Бот не подключён · базовые функции доступны</p>
-      </div>
-    </div>
+      <div class="card" style="background:linear-gradient(135deg,#fff5fb,#f5efff)">
+        <div class="channel-card">
+          <div class="channel-avatar" aria-hidden="true">К</div>
+          <div class="channel-info">
+            <strong id="channel-label">Канал не добавлен</strong>
+            <p class="muted">Бот не подключён · базовые функции доступны</p>
+          </div>
+        </div>
 
-    <details style="margin-top:12px">
-      <summary style="color:var(--purple);font-size:14px;cursor:pointer">
-        Изменить канал
-      </summary>
-      <form id="channel-form" style="margin-top:12px">
-        <label>
-          Публичное имя канала
-          <input name="channel" type="text" maxlength="33"
-                 placeholder="@my_channel" pattern="@?[A-Za-z0-9_]{1,32}"
-                 autocomplete="off" required>
-        </label>
-        <button type="submit" class="secondary-button">Сохранить канал</button>
-      </form>
-      <p class="muted" style="margin:10px 0 0">
-        Сохраняется только имя канала. Права администратора не нужны.
+        <details style="margin-top:12px">
+          <summary style="color:var(--purple);font-size:14px;cursor:pointer">Изменить канал</summary>
+          <form id="channel-form" style="margin-top:12px">
+            <label>
+              Публичное имя канала
+              <input name="channel" type="text" maxlength="33" placeholder="@my_channel"
+                     pattern="@?[A-Za-z0-9_]{1,32}" autocomplete="off" required>
+            </label>
+            <button type="submit" class="secondary-button">Сохранить канал</button>
+          </form>
+          <p class="muted" style="margin:10px 0 0">
+            Сохраняется только имя канала. Права администратора не нужны.
+          </p>
+        </details>
+      </div>
+
+      <button type="button" class="primary-button" id="new-post-button">✦ Создать пост с ИИ</button>
+      <p class="muted" style="margin:7px 2px 16px">
+        Пока кнопка открывает редактор черновика: ИИ ещё не подключён.
       </p>
-    </details>
-  </div>
 
-  <button type="button" class="primary-button" id="new-post-button">
-    ✦ Создать пост с ИИ
-  </button>
-  <p class="muted" style="margin:7px 2px 16px">
-    Пока кнопка открывает редактор черновика: ИИ ещё не подключён.
-  </p>
+      <div class="card">
+        <div class="section-heading">
+          <h3>Статистика канала</h3>
+          <button type="button" class="text-button" data-open-page="stats">Подробнее</button>
+        </div>
 
-  <div class="card">
-    <div class="section-heading">
-      <h3>Статистика канала</h3>
-      <button type="button" class="text-button" data-open-page="stats">
-        Подробнее
-      </button>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
-      <div style="padding:12px;border-radius:14px;background:#faf5ff">
-        <strong style="display:block;font-size:22px">—</strong>
-        <span class="muted">Подписчики</span>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+          <div style="padding:12px;border-radius:14px;background:#faf5ff">
+            <strong style="display:block;font-size:22px">—</strong>
+            <span class="muted">Подписчики</span>
+          </div>
+          <div style="padding:12px;border-radius:14px;background:#fff3fa">
+            <strong style="display:block;font-size:22px">—</strong>
+            <span class="muted">Просмотры</span>
+          </div>
+        </div>
+        <p class="muted" style="margin:10px 0 0">Данные Telegram пока не подключены.</p>
       </div>
-      <div style="padding:12px;border-radius:14px;background:#fff3fa">
-        <strong style="display:block;font-size:22px">—</strong>
-        <span class="muted">Просмотры</span>
+
+      <div class="card">
+        <div class="section-heading">
+          <h3>Последние черновики</h3>
+          <button type="button" class="text-button" data-open-page="posts">Все посты</button>
+        </div>
+        <p class="muted" style="margin-bottom:8px">
+          Всего черновиков: <strong id="draft-count">0</strong>
+        </p>
+        <div id="home-draft-list" class="list"></div>
       </div>
-    </div>
-    <p class="muted" style="margin:10px 0 0">
-      Данные Telegram пока не подключены.
-    </p>
-  </div>
 
-  <div class="card">
-    <div class="section-heading">
-      <h3>Последние черновики</h3>
-      <button type="button" class="text-button" data-open-page="posts">
-        Все посты
-      </button>
-    </div>
-    <p class="muted" style="margin-bottom:8px">
-      Всего черновиков: <strong id="draft-count">0</strong>
-    </p>
-    <div id="home-draft-list" class="list"></div>
-  </div>
-
-  <div class="card">
-    <div class="section-heading">
-      <h3>Рекламные сделки</h3>
-      <button type="button" class="text-button" data-open-page="money">
-        Все сделки
-      </button>
-    </div>
-    <div style="padding:12px;border-radius:14px;background:#faf5ff">
-      <strong id="due-total" style="display:block;font-size:22px">0 ₽</strong>
-      <span class="muted">Ожидается по неоплаченным сделкам</span>
-    </div>
-  </div>
+      <div class="card">
+        <div class="section-heading">
+          <h3>Рекламные сделки</h3>
+          <button type="button" class="text-button" data-open-page="money">Все сделки</button>
+        </div>
+        <div style="padding:12px;border-radius:14px;background:#faf5ff">
+          <strong id="due-total" style="display:block;font-size:22px">0 ₽</strong>
+          <span class="muted">Ожидается по неоплаченным сделкам</span>
+        </div>
+      </div>
     </section>
 
     <section id="posts" hidden>
@@ -461,17 +328,29 @@ nav button svg {
         <form id="draft-form">
           <label>
             Текст черновика
-            <textarea
-              name="text"
-              maxlength="12000"
-              placeholder="Напиши здесь свой пост…"
-              required></textarea>
+            <textarea name="text" maxlength="12000"
+                      placeholder="Напиши пост или прикрепи фото…"></textarea>
           </label>
-          <button type="submit" class="primary-button">
-            Сохранить черновик
-          </button>
+
+          <div class="entry-actions">
+            <button id="add-photo" class="small-button" type="button">📎 Добавить фото</button>
+            <button id="add-emoji" class="small-button" type="button"
+                    aria-controls="emoji-panel" aria-expanded="false">😊 Эмодзи</button>
+            <button id="remove-photo" class="small-button" type="button" hidden>Убрать фото</button>
+          </div>
+
+          <input id="photo-input" type="file" accept="image/*" aria-label="Выбрать фото" hidden>
+          <img id="photo-preview" class="draft-photo" alt="Предпросмотр фото" hidden>
+
+          <div id="emoji-panel" hidden>
+            <p id="emoji-status" class="muted" role="status"></p>
+            <emoji-picker id="emoji-picker" hidden></emoji-picker>
+          </div>
+
+          <button type="submit" class="primary-button">Сохранить черновик</button>
+          <p id="draft-status" class="muted" role="status"></p>
         </form>
-        <p class="muted" style="margin: 12px 0 0">
+        <p class="muted" style="margin:12px 0 0">
           ИИ-помощник и автопубликация пока не подключены. Текст можно скопировать и опубликовать вручную.
         </p>
       </div>
@@ -484,11 +363,10 @@ nav button svg {
 
     <section id="stats" hidden>
       <h2>Статистика</h2>
-
       <div class="card">
         <div class="notice-box">
           <strong>Данных пока нет</strong>
-          <p class="muted" style="margin-top: 7px">
+          <p class="muted" style="margin-top:7px">
             Кабинет ещё не подключён к источнику статистики. Просмотры и реакции не подставляются автоматически.
           </p>
         </div>
@@ -513,27 +391,15 @@ nav button svg {
         <form id="deal-form">
           <label>
             Название сделки
-            <input
-              name="title"
-              type="text"
-              maxlength="100"
-              placeholder="Например, размещение в канале"
-              required>
+            <input name="title" type="text" maxlength="100"
+                   placeholder="Например, размещение в канале" required>
           </label>
           <label>
             Сумма, ₽
-            <input
-              name="amount"
-              type="number"
-              min="1"
-              max="100000000"
-              step="1"
-              placeholder="Например, 5000"
-              required>
+            <input name="amount" type="number" min="1" max="100000000" step="1"
+                   placeholder="Например, 5000" required>
           </label>
-          <button type="submit" class="primary-button">
-            Добавить сделку
-          </button>
+          <button type="submit" class="primary-button">Добавить сделку</button>
         </form>
       </div>
 
@@ -547,34 +413,31 @@ nav button svg {
   </main>
 
   <nav aria-label="Разделы кабинета">
-  <button type="button" data-page="home" aria-current="page">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/>
-    </svg>
-    <span>Главная</span>
-  </button>
-
-  <button type="button" data-page="posts">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>
-    </svg>
-    <span>Посты</span>
-  </button>
-
-  <button type="button" data-page="stats">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 4v16h16M8 16v-4M12 16V9M16 16V6"/>
-    </svg>
-    <span>Статистика</span>
-  </button>
-
-  <button type="button" data-page="money">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="7" width="18" height="13" rx="2"/>
-      <path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18M12 11v3"/>
-    </svg>
-    <span>Сделки</span>
-  </button>
+    <button type="button" data-page="home" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9"/>
+      </svg>
+      <span>Главная</span>
+    </button>
+    <button type="button" data-page="posts">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>
+      </svg>
+      <span>Посты</span>
+    </button>
+    <button type="button" data-page="stats">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 4v16h16M8 16v-4M12 16V9M16 16V6"/>
+      </svg>
+      <span>Статистика</span>
+    </button>
+    <button type="button" data-page="money">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="7" width="18" height="13" rx="2"/>
+        <path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12h18M12 11v3"/>
+      </svg>
+      <span>Сделки</span>
+    </button>
   </nav>
 
   <script>
@@ -584,7 +447,6 @@ nav button svg {
 
     const byId = id => document.getElementById(id);
     const storageKey = "channel-cabinet-v2";
-
     const rubles = new Intl.NumberFormat("ru-RU", {
       style: "currency",
       currency: "RUB",
@@ -592,25 +454,28 @@ nav button svg {
     });
 
     function makeId() {
-      if (window.crypto?.randomUUID) {
-        return window.crypto.randomUUID();
-      }
-
+      if (window.crypto?.randomUUID) return window.crypto.randomUUID();
       return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
     }
 
+    function validPhoto(value) {
+      return typeof value === "string" &&
+        /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value);
+    }
+
     function cleanState(value) {
-      if (!value || typeof value !== "object") {
-        return { channel: "", drafts: [], deals: [] };
+      if (!value || typeof value !== "object" || Array.isArray(value)) {
+        throw new Error("Неверный формат данных");
       }
 
       const drafts = Array.isArray(value.drafts)
         ? value.drafts
-            .filter(item => item && typeof item.text === "string")
+            .filter(item => item && (typeof item.text === "string" || validPhoto(item.photo)))
             .map(item => ({
               id: String(item.id || makeId()),
-              text: item.text,
-              createdAt: Number(item.createdAt) || Date.now()
+              text: typeof item.text === "string" ? item.text : "",
+              createdAt: Number(item.createdAt) || Date.now(),
+              ...(validPhoto(item.photo) ? { photo: item.photo } : {})
             }))
         : [];
 
@@ -637,64 +502,72 @@ nav button svg {
       };
     }
 
-    let state = {
-      channel: "",
-      drafts: [],
-      deals: []
-    };
+    let state = { channel: "", drafts: [], deals: [] };
+    let storageReadable = true;
 
     try {
       const stored = localStorage.getItem(storageKey);
-      if (stored) {
-        state = cleanState(JSON.parse(stored));
-      }
+      if (stored !== null) state = cleanState(JSON.parse(stored));
     } catch {
+      storageReadable = false;
       byId("notice").textContent =
-        "Не удалось загрузить сохранённые данные.";
+        "Не удалось загрузить сохранённые данные. Старые записи не будут перезаписаны.";
     }
 
     function showNotice(message) {
       byId("notice").textContent = message;
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(state));
-        showNotice("Сохранено на этом устройстве.");
-      } catch {
-        showNotice(
-          "Браузер не сохранил изменения. Попробуй открыть кабинет в обычном браузере."
-        );
+    function saveState(nextState, onError = showNotice) {
+      if (!storageReadable) {
+        onError("Старые данные не прочитались. Новые изменения не сохранены.");
+        return false;
       }
 
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(nextState));
+      } catch {
+        onError("Браузер не сохранил изменения. Возможно, в хранилище не осталось места.");
+        return false;
+      }
+
+      state = nextState;
       render();
+      showNotice("Сохранено на этом устройстве.");
+      return true;
     }
 
     function setPage(pageName) {
-      const pages = ["home", "posts", "stats", "money"];
-
-      pages.forEach(page => {
+      ["home", "posts", "stats", "money"].forEach(page => {
         byId(page).hidden = page !== pageName;
       });
 
       document.querySelectorAll("nav [data-page]").forEach(button => {
-        if (button.dataset.page === pageName) {
-          button.setAttribute("aria-current", "page");
-        } else {
-          button.removeAttribute("aria-current");
-        }
+        if (button.dataset.page === pageName) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
       });
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function addEntry(container, text, meta, actions) {
+    function addEntry(container, text, meta, actions, photo) {
       const row = document.createElement("article");
       row.className = "entry";
 
-      const paragraph = document.createElement("p");
-      paragraph.textContent = text;
-      row.append(paragraph);
+      if (text) {
+        const paragraph = document.createElement("p");
+        paragraph.textContent = text;
+        row.append(paragraph);
+      }
+
+      if (validPhoto(photo)) {
+        const image = document.createElement("img");
+        image.className = "draft-photo";
+        image.alt = "Фото черновика";
+        image.loading = "lazy";
+        image.src = photo;
+        row.append(image);
+      }
 
       if (meta) {
         const details = document.createElement("p");
@@ -727,9 +600,7 @@ nav button svg {
         await navigator.clipboard.writeText(text);
         showNotice("Текст скопирован.");
       } catch {
-        showNotice(
-          "Не получилось скопировать автоматически. Выдели текст черновика и скопируй вручную."
-        );
+        showNotice("Не получилось скопировать автоматически. Выдели текст черновика и скопируй вручную.");
       }
     }
 
@@ -753,53 +624,41 @@ nav button svg {
       draftList.className = "list";
       homeDraftList.className = "list";
 
-      state.drafts.forEach(draft => {
-        const actions = [
-          {
-            label: "Скопировать",
-            onClick: () => copyText(draft.text)
-          },
-          {
+      function drawDraft(container, draft, allowDelete) {
+        const actions = [];
+
+        if (draft.text) {
+          actions.push({ label: "Скопировать", onClick: () => copyText(draft.text) });
+        }
+
+        if (allowDelete) {
+          actions.push({
             label: "Удалить",
             onClick: () => {
-              state.drafts = state.drafts.filter(item => item.id !== draft.id);
-              saveState();
+              saveState({ ...state, drafts: state.drafts.filter(item => item.id !== draft.id) });
             }
-          }
-        ];
+          });
+        }
 
         addEntry(
-          draftList,
+          container,
           draft.text,
           `Создано: ${new Date(draft.createdAt).toLocaleDateString("ru-RU")}`,
-          actions
+          actions,
+          draft.photo
         );
-      });
+      }
 
-      state.drafts.slice(0, 2).forEach(draft => {
-        addEntry(
-          homeDraftList,
-          draft.text,
-          `Создано: ${new Date(draft.createdAt).toLocaleDateString("ru-RU")}`,
-          [{
-            label: "Скопировать",
-            onClick: () => copyText(draft.text)
-          }]
-        );
-      });
+      state.drafts.forEach(draft => drawDraft(draftList, draft, true));
+      state.drafts.slice(0, 2).forEach(draft => drawDraft(homeDraftList, draft, false));
     }
 
     function renderDeals() {
       const dealList = byId("deal-list");
       dealList.replaceChildren();
 
-      const unpaidTotal = state.deals
-        .filter(deal => !deal.paid)
-        .reduce((sum, deal) => sum + deal.amount, 0);
-
-      const paidTotal = state.deals
-        .filter(deal => deal.paid)
-        .reduce((sum, deal) => sum + deal.amount, 0);
+      const unpaidTotal = state.deals.filter(deal => !deal.paid).reduce((sum, deal) => sum + deal.amount, 0);
+      const paidTotal = state.deals.filter(deal => deal.paid).reduce((sum, deal) => sum + deal.amount, 0);
 
       byId("due-total").textContent = rubles.format(unpaidTotal);
       byId("unpaid-total").textContent = rubles.format(unpaidTotal);
@@ -814,25 +673,24 @@ nav button svg {
       dealList.className = "list";
 
       state.deals.forEach(deal => {
-        const status = deal.paid ? "Оплачено" : "Ожидается оплата";
-
         addEntry(
           dealList,
           `${deal.title} · ${rubles.format(deal.amount)}`,
-          status,
+          deal.paid ? "Оплачено" : "Ожидается оплата",
           [
             {
               label: deal.paid ? "Вернуть в ожидание" : "Отметить оплату",
               onClick: () => {
-                deal.paid = !deal.paid;
-                saveState();
+                saveState({
+                  ...state,
+                  deals: state.deals.map(item => item === deal ? { ...item, paid: !item.paid } : item)
+                });
               }
             },
             {
               label: "Удалить",
               onClick: () => {
-                state.deals = state.deals.filter(item => item.id !== deal.id);
-                saveState();
+                saveState({ ...state, deals: state.deals.filter(item => item.id !== deal.id) });
               }
             }
           ]
@@ -841,9 +699,7 @@ nav button svg {
     }
 
     function render() {
-      byId("channel-label").textContent =
-        state.channel || "Канал не добавлен";
-
+      byId("channel-label").textContent = state.channel || "Канал не добавлен";
       renderDrafts();
       renderDeals();
     }
@@ -853,7 +709,6 @@ nav button svg {
 
     channelForm.addEventListener("submit", event => {
       event.preventDefault();
-
       const field = event.currentTarget.elements.channel;
       const channelName = field.value.trim().replace(/^@+/, "");
 
@@ -862,270 +717,217 @@ nav button svg {
         return;
       }
 
-      state.channel = `@${channelName}`;
-      field.value = state.channel;
-      saveState();
-    });
-
-    byId("draft-form").addEventListener("submit", event => {
-      event.preventDefault();
-
-      const form = event.currentTarget;
-      const text = form.elements.text.value.trim();
-
-      if (!text) {
-        showNotice("Сначала добавь текст черновика.");
-        return;
+      if (saveState({ ...state, channel: `@${channelName}` })) {
+        field.value = state.channel;
       }
-
-      state.drafts.unshift({
-        id: makeId(),
-        text,
-        createdAt: Date.now()
-      });
-
-      form.reset();
-      saveState();
     });
 
     byId("deal-form").addEventListener("submit", event => {
       event.preventDefault();
-
       const form = event.currentTarget;
       const title = form.elements.title.value.trim();
       const amount = Number(form.elements.amount.value);
 
-      if (
-        !title ||
-        !Number.isSafeInteger(amount) ||
-        amount < 1 ||
-        amount > 100000000
-      ) {
+      if (!title || !Number.isSafeInteger(amount) || amount < 1 || amount > 100000000) {
         showNotice("Проверь название сделки и сумму.");
         return;
       }
 
-      state.deals.unshift({
-        id: makeId(),
-        title,
-        amount,
-        paid: false,
-        createdAt: Date.now()
-      });
-
-      form.reset();
-      saveState();
+      const deal = { id: makeId(), title, amount, paid: false, createdAt: Date.now() };
+      if (saveState({ ...state, deals: [deal, ...state.deals] })) form.reset();
     });
 
     document.querySelectorAll("nav [data-page]").forEach(button => {
-      button.addEventListener("click", () => {
-        setPage(button.dataset.page);
-      });
+      button.addEventListener("click", () => setPage(button.dataset.page));
     });
 
     document.querySelectorAll("[data-open-page]").forEach(button => {
-      button.addEventListener("click", () => {
-        setPage(button.dataset.openPage);
-      });
+      button.addEventListener("click", () => setPage(button.dataset.openPage));
     });
 
     byId("new-post-button").addEventListener("click", () => {
       setPage("posts");
-      window.setTimeout(() => {
-        byId("draft-form").elements.text.focus();
-      }, 100);
+      window.setTimeout(() => byId("draft-form").elements.text.focus(), 100);
     });
 
-    (() => {
-  const form = document.getElementById("draft-form");
-  const text = form.elements.text;
-  const save = form.querySelector('[type="submit"]');
+    const draftForm = byId("draft-form");
+    const draftText = draftForm.elements.text;
+    const photoInput = byId("photo-input");
+    const photoPreview = byId("photo-preview");
+    const addPhoto = byId("add-photo");
+    const removePhoto = byId("remove-photo");
+    const addEmoji = byId("add-emoji");
+    const emojiPanel = byId("emoji-panel");
+    const emojiPicker = byId("emoji-picker");
+    const emojiStatus = byId("emoji-status");
+    const saveDraft = draftForm.querySelector('[type="submit"]');
 
-  function button(label) {
-    const el = document.createElement("button");
-    el.type = "button";
-    el.className = "small-button";
-    el.textContent = label;
-    return el;
-  }
+    const showDraftStatus = message => { byId("draft-status").textContent = message; };
 
-  function photoImage(src) {
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = "Фото черновика";
-    img.style.cssText =
-      "display:block;max-width:100%;max-height:220px;object-fit:contain;" +
-      "border-radius:12px;margin:8px 0";
-    return img;
-  }
+    let previewUrl = "";
+    let savingDraft = false;
 
-  const toolbar = document.createElement("div");
-  toolbar.className = "entry-actions";
-  toolbar.style.marginBottom = "10px";
+    function refreshPreview() {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = "";
+      photoPreview.removeAttribute("src");
 
-  const addPhoto = button("📎 Добавить фото");
-  const removePhoto = button("Убрать фото");
-  const emojiButton = button("😊 Эмодзи");
-  const picker = document.createElement("input");
-  picker.type = "file";
-  picker.accept = "image/*";
-  picker.hidden = true;
-  removePhoto.hidden = true;
-  emojiButton.setAttribute("aria-expanded", "false");
+      const file = photoInput.files[0];
+      photoPreview.hidden = !file;
+      removePhoto.hidden = !file;
 
-  const emojis = document.createElement("div");
-  emojis.hidden = true;
-  emojis.style.marginBottom = "10px";
-
-  const preview = document.createElement("div");
-  toolbar.append(addPhoto, emojiButton, removePhoto, picker);
-  save.before(toolbar, emojis, preview);
-
-  emojiButton.onclick = () => {
-    emojis.hidden = !emojis.hidden;
-    emojiButton.setAttribute("aria-expanded", String(!emojis.hidden));
-  };
-
-  for (const emoji of ["😊", "🔥", "❤️", "✨", "👍", "🎉", "📌", "👀", "💜", "🚀"]) {
-    const item = button(emoji);
-    item.onclick = () => {
-      const start = text.selectionStart;
-      const end = text.selectionEnd;
-      if (text.value.length - (end - start) + emoji.length > text.maxLength) return;
-      text.setRangeText(emoji, start, end, "end");
-      emojis.hidden = true;
-      emojiButton.setAttribute("aria-expanded", "false");
-      text.focus();
-    };
-    emojis.append(item);
-  }
-
-  let previewUrl = "";
-  function clearPhoto() {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    previewUrl = "";
-    picker.value = "";
-    preview.replaceChildren();
-    removePhoto.hidden = true;
-  }
-
-  addPhoto.onclick = () => picker.click();
-  removePhoto.onclick = clearPhoto;
-  picker.onchange = () => {
-    if (previewUrl) URL.revokeObjectURL(previewUrl);
-    previewUrl = "";
-    preview.replaceChildren();
-    const file = picker.files[0];
-    removePhoto.hidden = !file;
-    if (!file) return;
-    previewUrl = URL.createObjectURL(file);
-    preview.append(photoImage(previewUrl));
-  };
-
-  // Возвращаем фото после загрузки, не меняя формат старых черновиков.
-  try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
-    const photos = new Map();
-    for (const draft of Array.isArray(stored?.drafts) ? stored.drafts : []) {
-      if (typeof draft?.photo === "string" &&
-          /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(draft.photo)) {
-        photos.set(String(draft.id), draft.photo);
+      if (file) {
+        previewUrl = URL.createObjectURL(file);
+        photoPreview.src = previewUrl;
       }
     }
-    for (const draft of state.drafts) {
-      if (photos.has(draft.id)) draft.photo = photos.get(draft.id);
-    }
-  } catch {
-    // Ошибка чтения фото не мешает открыть текстовые черновики.
-  }
 
-  const originalRenderDrafts = renderDrafts;
-  renderDrafts = function () {
-    originalRenderDrafts();
-    for (const [id, drafts] of [
-      ["draft-list", state.drafts],
-      ["home-draft-list", state.drafts.slice(0, 2)]
-    ]) {
-      const cards = document.getElementById(id).querySelectorAll(".entry");
-      drafts.forEach((draft, index) => {
-        if (draft.photo && cards[index]) {
-          cards[index].querySelector("p").after(photoImage(draft.photo));
+    addPhoto.addEventListener("click", () => photoInput.click());
+
+    photoInput.addEventListener("change", () => {
+      refreshPreview();
+      showDraftStatus("");
+    });
+
+    removePhoto.addEventListener("click", () => {
+      photoInput.value = "";
+      refreshPreview();
+      showDraftStatus("");
+    });
+
+    function showEmojiPanel(open) {
+      emojiPanel.hidden = !open;
+      addEmoji.setAttribute("aria-expanded", String(open));
+    }
+
+    let emojiModule;
+    let selectionStart = 0;
+    let selectionEnd = 0;
+
+    addEmoji.addEventListener("click", async () => {
+      if (!emojiPanel.hidden) {
+        showEmojiPanel(false);
+        return;
+      }
+
+      selectionStart = draftText.selectionStart;
+      selectionEnd = draftText.selectionEnd;
+      showEmojiPanel(true);
+
+      if (customElements.get("emoji-picker")) {
+        emojiPicker.hidden = false;
+        emojiStatus.textContent = "";
+        return;
+      }
+
+      emojiStatus.textContent = "Загружаем панель эмодзи…";
+
+      try {
+        emojiModule ||= import("https://cdn.jsdelivr.net/npm/emoji-picker-element@1/index.js");
+        await emojiModule;
+        if (!customElements.get("emoji-picker")) throw new Error("Панель не зарегистрирована");
+
+        emojiPicker.hidden = false;
+        emojiStatus.textContent = "";
+      } catch {
+        emojiModule = null;
+        emojiStatus.textContent =
+          "Панель не загрузилась. Можно вставить эмодзи с клавиатуры телефона.";
+      }
+    });
+
+    emojiPicker.addEventListener("emoji-click", event => {
+      const emoji = event.detail?.unicode;
+      if (typeof emoji !== "string" || !emoji || savingDraft) return;
+
+      const start = Math.min(selectionStart, draftText.value.length);
+      const end = Math.min(selectionEnd, draftText.value.length);
+      const length = draftText.value.length - (end - start) + emoji.length;
+
+      if (draftText.maxLength >= 0 && length > draftText.maxLength) {
+        showDraftStatus("В черновике больше нет места для текста.");
+        return;
+      }
+
+      draftText.setRangeText(emoji, start, end, "end");
+      showEmojiPanel(false);
+      showDraftStatus("");
+      draftText.focus();
+    });
+
+    async function preparePhoto(file) {
+      const url = URL.createObjectURL(file);
+
+      try {
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+
+        const scale = Math.min(1, 1000 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("Фото не обработано");
+        context.fillStyle = "#ffffff";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        const photo = canvas.toDataURL("image/jpeg", 0.72);
+        if (!validPhoto(photo)) throw new Error("Фото не обработано");
+        return photo;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    draftForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (savingDraft) return;
+
+      const text = draftText.value.trim();
+      const file = photoInput.files[0];
+
+      if (!text && !file) {
+        showDraftStatus("Добавь текст или прикрепи фото.");
+        return;
+      }
+
+      const controls = [saveDraft, addPhoto, removePhoto, addEmoji, photoInput];
+      savingDraft = true;
+      controls.forEach(control => { control.disabled = true; });
+      draftText.readOnly = true;
+      showEmojiPanel(false);
+
+      try {
+        let photo;
+
+        if (file) {
+          showDraftStatus("Подготавливаем фото…");
+          try {
+            photo = await preparePhoto(file);
+          } catch {
+            showDraftStatus("Не удалось открыть фото. Попробуй выбрать JPG или PNG.");
+            return;
+          }
         }
-      });
-    }
-  };
 
-  async function preparePhoto(file) {
-    const url = URL.createObjectURL(file);
-    try {
-      const img = new Image();
-      img.src = url;
-      await img.decode();
+        const draft = { id: makeId(), text, createdAt: Date.now() };
+        if (photo) draft.photo = photo;
 
-      const scale = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      return canvas.toDataURL("image/jpeg", 0.72);
-    } finally {
-      URL.revokeObjectURL(url);
-    }
-  }
+        if (!saveState({ ...state, drafts: [draft, ...state.drafts] }, showDraftStatus)) return;
 
-  let saving = false;
-  form.addEventListener("submit", async event => {
-    // Без фото работает старый обработчик формы.
-    const file = picker.files[0];
-    if (!file && !saving) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    if (saving) return;
-
-    const caption = text.value.trim();
-    if (!caption) {
-      showNotice("Сначала добавь текст черновика.");
-      return;
-    }
-
-    saving = true;
-    save.disabled = addPhoto.disabled = removePhoto.disabled = emojiButton.disabled = true;
-    text.readOnly = true;
-    try {
-      let photo;
-      try {
-        photo = await preparePhoto(file);
-      } catch {
-        showNotice("Не удалось открыть фото. Попробуй выбрать JPG или PNG.");
-        return;
+        draftForm.reset();
+        refreshPreview();
+        showDraftStatus(photo ? "Черновик с фото сохранён." : "Черновик сохранён.");
+      } finally {
+        savingDraft = false;
+        controls.forEach(control => { control.disabled = false; });
+        draftText.readOnly = false;
       }
+    });
 
-      const draft = { id: makeId(), text: caption, photo, createdAt: Date.now() };
-      const drafts = [draft, ...state.drafts];
-      try {
-        localStorage.setItem(storageKey, JSON.stringify({ ...state, drafts }));
-      } catch {
-        showNotice("Не удалось сохранить фото. Попробуй меньшее фото или сохрани только текст.");
-        return;
-      }
-
-      state.drafts = drafts;
-      form.reset();
-      clearPhoto();
-      emojis.hidden = true;
-      emojiButton.setAttribute("aria-expanded", "false");
-      render();
-      showNotice("Черновик с фото сохранён на этом устройстве.");
-    } finally {
-      text.readOnly = false;
-      save.disabled = addPhoto.disabled = removePhoto.disabled = emojiButton.disabled = false;
-      saving = false;
-    }
-  }, true);
-})();
     render();
   </script>
 </body>
