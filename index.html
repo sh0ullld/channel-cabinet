@@ -936,6 +936,196 @@ nav button svg {
       }, 100);
     });
 
+    (() => {
+  const form = document.getElementById("draft-form");
+  const text = form.elements.text;
+  const save = form.querySelector('[type="submit"]');
+
+  function button(label) {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "small-button";
+    el.textContent = label;
+    return el;
+  }
+
+  function photoImage(src) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Фото черновика";
+    img.style.cssText =
+      "display:block;max-width:100%;max-height:220px;object-fit:contain;" +
+      "border-radius:12px;margin:8px 0";
+    return img;
+  }
+
+  const toolbar = document.createElement("div");
+  toolbar.className = "entry-actions";
+  toolbar.style.marginBottom = "10px";
+
+  const addPhoto = button("📎 Добавить фото");
+  const removePhoto = button("Убрать фото");
+  const emojiButton = button("😊 Эмодзи");
+  const picker = document.createElement("input");
+  picker.type = "file";
+  picker.accept = "image/*";
+  picker.hidden = true;
+  removePhoto.hidden = true;
+  emojiButton.setAttribute("aria-expanded", "false");
+
+  const emojis = document.createElement("div");
+  emojis.hidden = true;
+  emojis.style.marginBottom = "10px";
+
+  const preview = document.createElement("div");
+  toolbar.append(addPhoto, emojiButton, removePhoto, picker);
+  save.before(toolbar, emojis, preview);
+
+  emojiButton.onclick = () => {
+    emojis.hidden = !emojis.hidden;
+    emojiButton.setAttribute("aria-expanded", String(!emojis.hidden));
+  };
+
+  for (const emoji of ["😊", "🔥", "❤️", "✨", "👍", "🎉", "📌", "👀", "💜", "🚀"]) {
+    const item = button(emoji);
+    item.onclick = () => {
+      const start = text.selectionStart;
+      const end = text.selectionEnd;
+      if (text.value.length - (end - start) + emoji.length > text.maxLength) return;
+      text.setRangeText(emoji, start, end, "end");
+      emojis.hidden = true;
+      emojiButton.setAttribute("aria-expanded", "false");
+      text.focus();
+    };
+    emojis.append(item);
+  }
+
+  let previewUrl = "";
+  function clearPhoto() {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = "";
+    picker.value = "";
+    preview.replaceChildren();
+    removePhoto.hidden = true;
+  }
+
+  addPhoto.onclick = () => picker.click();
+  removePhoto.onclick = clearPhoto;
+  picker.onchange = () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = "";
+    preview.replaceChildren();
+    const file = picker.files[0];
+    removePhoto.hidden = !file;
+    if (!file) return;
+    previewUrl = URL.createObjectURL(file);
+    preview.append(photoImage(previewUrl));
+  };
+
+  // Возвращаем фото после загрузки, не меняя формат старых черновиков.
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    const photos = new Map();
+    for (const draft of Array.isArray(stored?.drafts) ? stored.drafts : []) {
+      if (typeof draft?.photo === "string" &&
+          /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(draft.photo)) {
+        photos.set(String(draft.id), draft.photo);
+      }
+    }
+    for (const draft of state.drafts) {
+      if (photos.has(draft.id)) draft.photo = photos.get(draft.id);
+    }
+  } catch {
+    // Ошибка чтения фото не мешает открыть текстовые черновики.
+  }
+
+  const originalRenderDrafts = renderDrafts;
+  renderDrafts = function () {
+    originalRenderDrafts();
+    for (const [id, drafts] of [
+      ["draft-list", state.drafts],
+      ["home-draft-list", state.drafts.slice(0, 2)]
+    ]) {
+      const cards = document.getElementById(id).querySelectorAll(".entry");
+      drafts.forEach((draft, index) => {
+        if (draft.photo && cards[index]) {
+          cards[index].querySelector("p").after(photoImage(draft.photo));
+        }
+      });
+    }
+  };
+
+  async function preparePhoto(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+
+      const scale = Math.min(1, 1000 / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", 0.72);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  let saving = false;
+  form.addEventListener("submit", async event => {
+    // Без фото работает старый обработчик формы.
+    const file = picker.files[0];
+    if (!file && !saving) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (saving) return;
+
+    const caption = text.value.trim();
+    if (!caption) {
+      showNotice("Сначала добавь текст черновика.");
+      return;
+    }
+
+    saving = true;
+    save.disabled = addPhoto.disabled = removePhoto.disabled = emojiButton.disabled = true;
+    text.readOnly = true;
+    try {
+      let photo;
+      try {
+        photo = await preparePhoto(file);
+      } catch {
+        showNotice("Не удалось открыть фото. Попробуй выбрать JPG или PNG.");
+        return;
+      }
+
+      const draft = { id: makeId(), text: caption, photo, createdAt: Date.now() };
+      const drafts = [draft, ...state.drafts];
+      try {
+        localStorage.setItem(storageKey, JSON.stringify({ ...state, drafts }));
+      } catch {
+        showNotice("Не удалось сохранить фото. Попробуй меньшее фото или сохрани только текст.");
+        return;
+      }
+
+      state.drafts = drafts;
+      form.reset();
+      clearPhoto();
+      emojis.hidden = true;
+      emojiButton.setAttribute("aria-expanded", "false");
+      render();
+      showNotice("Черновик с фото сохранён на этом устройстве.");
+    } finally {
+      text.readOnly = false;
+      save.disabled = addPhoto.disabled = removePhoto.disabled = emojiButton.disabled = false;
+      saving = false;
+    }
+  }, true);
+})();
     render();
   </script>
 </body>
