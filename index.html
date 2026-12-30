@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Кабинет канала</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      color-scheme: light;
+      --ink: #30243b;
+      --muted: #81778a;
+      --line: #eee9f2;
+      --soft: #faf7fc;
+      --purple: #7540c8;
+      --gradient: linear-gradient(110deg, #e84eae, #753bea);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--ink);
+      background: #ffffff;
+      font: 16px/1.45 system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    main {
+      width: min(100%, 640px);
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 20px 16px calc(100px + env(safe-area-inset-bottom));
+    }
+
+    .header {
+      margin-bottom: 22px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 6px 10px;
+      border: 1px solid #eee2f7;
+      border-radius: 999px;
+      background: #fcf8ff;
+      color: #70409a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 6px;
+      font-size: 28px;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    h2 {
+      margin-bottom: 14px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card {
+      margin: 14px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #ffffff;
+      box-shadow: 0 5px 20px #3520440a;
+    }
+
+    .channel-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .channel-avatar {
+      display: grid;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #f8d9f0, #e8dcff);
+      color: #713cad;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .channel-info {
+      min-width: 0;
+    }
+
+    .channel-info strong {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+
+    .channel-info .muted {
+      margin: 3px 0 0;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .summary .card {
+      margin: 0;
+    }
+
+    .summary strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 21px;
+      overflow-wrap: anywhere;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .text-button {
+      padding: 5px 0;
+      border: 0;
+      background: transparent;
+      color: var(--purple);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid #e7deed;
+      border-radius: 12px;
+      outline: none;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #a978dc;
+      box-shadow: 0 0 0 3px #ead8fb;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .primary-button {
+      width: 100%;
+      padding: 12px 15px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--gradient);
+      color: #ffffff;
+      font-weight: 750;
+      box-shadow: 0 5px 14px #a34bd52c;
+    }
+
+    .secondary-button {
+      padding: 9px 12px;
+      border: 1px solid #eadcf5;
+      border-radius: 11px;
+      background: #faf6fe;
+      color: #6531a1;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .small-button {
+      padding: 7px 10px;
+      border: 1px solid #eadcf5;
+      border-radius: 10px;
+      background: #faf6fe;
+      color: #6531a1;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .notice-box {
+      padding: 14px;
+      border: 1px solid #f0e5f7;
+      border-radius: 15px;
+      background: #fcf9ff;
+    }
+
+    .notice-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .list {
+      margin-top: 10px;
+    }
+
+    .entry {
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .entry:first-child {
+      border-top: 0;
+    }
+
+    .entry p {
+      margin-bottom: 10px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .entry-meta {
+      margin: 0 0 9px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .empty-state {
+      padding: 6px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    nav {
+      position: fixed;
+      z-index: 5;
+      inset: auto 0 0;
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+      box-shadow: 0 -4px 18px #3520440a;
+    }
+
+    nav button {
+      flex: 1;
+      max-width: 145px;
+      min-width: 0;
+      padding: 10px 3px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: #786e82;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    nav button[aria-current="page"] {
+      background: #f5edfb;
+      color: #753bea;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 3px solid #32124d;
+      outline-offset: 2px;
+    }
+
+    nav button:focus-visible {
+      outline-color: #753bea;
+    }
+
+    #notice {
+      min-height: 20px;
+      margin: 12px 2px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header class="header">
+      <span class="badge">Прототип · без админских прав</span>
+      <h1>Кабинет канала</h1>
+      <p class="muted">Посты, статистика и сделки — в одном месте</p>
+    </header>
+
+    <section id="home">
+      <div class="section-heading">
+        <h2>Сегодня</h2>
+      </div>
+
+      <div class="card channel-card">
+        <div class="channel-avatar" aria-hidden="true">К</div>
+        <div class="channel-info">
+          <strong id="channel-label">Канал не добавлен</strong>
+          <p class="muted">Подключение без прав администратора</p>
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="card">
+          <strong id="draft-count">0</strong>
+          <span class="muted">Черновики</span>
+        </div>
+        <div class="card">
+          <strong id="due-total">0 ₽</strong>
+          <span class="muted">Ожидается</span>
+        </div>
+      </div>
+
+      <button type="button" class="primary-button" id="new-post-button">
+        Создать пост
+      </button>
+
+      <div class="card">
+        <form id="channel-form">
+          <label>
+            Публичное имя канала
+            <input
+              name="channel"
+              type="text"
+              maxlength="33"
+              placeholder="@my_channel"
+              pattern="@?[A-Za-z0-9_]{1,32}"
+              autocomplete="off"
+              required>
+          </label>
+          <button type="submit" class="secondary-button">
+            Сохранить канал
+          </button>
+        </form>
+        <p class="muted" style="margin: 12px 0 0">
+          Здесь сохраняется только имя канала. Бот не получает доступ к управлению.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="section-heading">
+          <h3>Последние черновики</h3>
+          <button type="button" class="text-button" data-open-page="posts">
+            Все посты
+          </button>
+        </div>
+        <div id="home-draft-list" class="list"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-heading">
+          <h3>Статистика</h3>
+          <button type="button" class="text-button" data-open-page="stats">
+            Открыть
+          </button>
+        </div>
+        <p class="muted" style="margin-bottom: 0">
+          Источник статистики пока не подключён.
+        </p>
+      </div>
+    </section>
+
+    <section id="posts" hidden>
+      <h2>Посты</h2>
+
+      <div class="card">
+        <form id="draft-form">
+          <label>
+            Текст черновика
+            <textarea
+              name="text"
+              maxlength="12000"
+              placeholder="Напиши здесь свой пост…"
+              required></textarea>
+          </label>
+          <button type="submit" class="primary-button">
+            Сохранить черновик
+          </button>
+        </form>
+        <p class="muted" style="margin: 12px 0 0">
+          ИИ-помощник и автопубликация пока не подключены. Текст можно скопировать и опубликовать вручную.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Сохранённые черновики</h3>
+        <div id="draft-list" class="list"></div>
+      </div>
+    </section>
+
+    <section id="stats" hidden>
+      <h2>Статистика</h2>
+
+      <div class="card">
+        <div class="notice-box">
+          <strong>Данных пока нет</strong>
+          <p class="muted" style="margin-top: 7px">
+            Кабинет ещё не подключён к источнику статистики. Просмотры и реакции не подставляются автоматически.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="money" hidden>
+      <h2>Сделки</h2>
+
+      <div class="summary">
+        <div class="card">
+          <strong id="paid-total">0 ₽</strong>
+          <span class="muted">Поступило</span>
+        </div>
+        <div class="card">
+          <strong id="unpaid-total">0 ₽</strong>
+          <span class="muted">Ожидается</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <form id="deal-form">
+          <label>
+            Название сделки
+            <input
+              name="title"
+              type="text"
+              maxlength="100"
+              placeholder="Например, размещение в канале"
+              required>
+          </label>
+          <label>
+            Сумма, ₽
+            <input
+              name="amount"
+              type="number"
+              min="1"
+              max="100000000"
+              step="1"
+              placeholder="Например, 5000"
+              required>
+          </label>
+          <button type="submit" class="primary-button">
+            Добавить сделку
+          </button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Все сделки</h3>
+        <div id="deal-list" class="list"></div>
+      </div>
+    </section>
+
+    <p id="notice" class="muted" role="status" aria-live="polite"></p>
+  </main>
+
+  <nav aria-label="Разделы кабинета">
+    <button type="button" data-page="home" aria-current="page">Сегодня</button>
+    <button type="button" data-page="posts">Посты</button>
+    <button type="button" data-page="stats">Статистика</button>
+    <button type="button" data-page="money">Сделки</button>
+  </nav>
+
+  <script>
+    const telegramApp = window.Telegram?.WebApp;
+    telegramApp?.ready();
+    telegramApp?.expand();
+
+    const byId = id => document.getElementById(id);
+    const storageKey = "channel-cabinet-v2";
+
+    const rubles = new Intl.NumberFormat("ru-RU", {
+      style: "currency",
+      currency: "RUB",
+      maximumFractionDigits: 0
+    });
+
+    function makeId() {
+      if (window.crypto?.randomUUID) {
+        return window.crypto.randomUUID();
+      }
+
+      return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+
+    function cleanState(value) {
+      if (!value || typeof value !== "object") {
+        return { channel: "", drafts: [], deals: [] };
+      }
+
+      const drafts = Array.isArray(value.drafts)
+        ? value.drafts
+            .filter(item => item && typeof item.text === "string")
+            .map(item => ({
+              id: String(item.id || makeId()),
+              text: item.text,
+              createdAt: Number(item.createdAt) || Date.now()
+            }))
+        : [];
+
+      const deals = Array.isArray(value.deals)
+        ? value.deals
+            .filter(item =>
+              item &&
+              typeof item.title === "string" &&
+              Number.isSafeInteger(Number(item.amount))
+            )
+            .map(item => ({
+              id: String(item.id || makeId()),
+              title: item.title,
+              amount: Number(item.amount),
+              paid: item.paid === true,
+              createdAt: Number(item.createdAt) || Date.now()
+            }))
+        : [];
+
+      return {
+        channel: typeof value.channel === "string" ? value.channel : "",
+        drafts,
+        deals
+      };
+    }
+
+    let state = {
+      channel: "",
+      drafts: [],
+      deals: []
+    };
+
+    try {
+      const stored = localStorage.getItem(storageKey);
+      if (stored) {
+        state = cleanState(JSON.parse(stored));
+      }
+    } catch {
+      byId("notice").textContent =
+        "Не удалось загрузить сохранённые данные.";
+    }
+
+    function showNotice(message) {
+      byId("notice").textContent = message;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+        showNotice("Сохранено на этом устройстве.");
+      } catch {
+        showNotice(
+          "Браузер не сохранил изменения. Попробуй открыть кабинет в обычном браузере."
+        );
+      }
+
+      render();
+    }
+
+    function setPage(pageName) {
+      const pages = ["home", "posts", "stats", "money"];
+
+      pages.forEach(page => {
+        byId(page).hidden = page !== pageName;
+      });
+
+      document.querySelectorAll("nav [data-page]").forEach(button => {
+        if (button.dataset.page === pageName) {
+          button.setAttribute("aria-current", "page");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function addEntry(container, text, meta, actions) {
+      const row = document.createElement("article");
+      row.className = "entry";
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = text;
+      row.append(paragraph);
+
+      if (meta) {
+        const details = document.createElement("p");
+        details.className = "entry-meta";
+        details.textContent = meta;
+        row.append(details);
+      }
+
+      if (actions && actions.length) {
+        const actionRow = document.createElement("div");
+        actionRow.className = "entry-actions";
+
+        actions.forEach(action => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "small-button";
+          button.textContent = action.label;
+          button.addEventListener("click", action.onClick);
+          actionRow.append(button);
+        });
+
+        row.append(actionRow);
+      }
+
+      container.append(row);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showNotice("Текст скопирован.");
+      } catch {
+        showNotice(
+          "Не получилось скопировать автоматически. Выдели текст черновика и скопируй вручную."
+        );
+      }
+    }
+
+    function renderDrafts() {
+      const draftList = byId("draft-list");
+      const homeDraftList = byId("home-draft-list");
+
+      draftList.replaceChildren();
+      homeDraftList.replaceChildren();
+
+      byId("draft-count").textContent = String(state.drafts.length);
+
+      if (!state.drafts.length) {
+        draftList.textContent = "Черновиков пока нет.";
+        homeDraftList.textContent = "Сохранённых черновиков пока нет.";
+        draftList.className = "list empty-state";
+        homeDraftList.className = "list empty-state";
+        return;
+      }
+
+      draftList.className = "list";
+      homeDraftList.className = "list";
+
+      state.drafts.forEach(draft => {
+        const actions = [
+          {
+            label: "Скопировать",
+            onClick: () => copyText(draft.text)
+          },
+          {
+            label: "Удалить",
+            onClick: () => {
+              state.drafts = state.drafts.filter(item => item.id !== draft.id);
+              saveState();
+            }
+          }
+        ];
+
+        addEntry(
+          draftList,
+          draft.text,
+          `Создано: ${new Date(draft.createdAt).toLocaleDateString("ru-RU")}`,
+          actions
+        );
+      });
+
+      state.drafts.slice(0, 2).forEach(draft => {
+        addEntry(
+          homeDraftList,
+          draft.text,
+          `Создано: ${new Date(draft.createdAt).toLocaleDateString("ru-RU")}`,
+          [{
+            label: "Скопировать",
+            onClick: () => copyText(draft.text)
+          }]
+        );
+      });
+    }
+
+    function renderDeals() {
+      const dealList = byId("deal-list");
+      dealList.replaceChildren();
+
+      const unpaidTotal = state.deals
+        .filter(deal => !deal.paid)
+        .reduce((sum, deal) => sum + deal.amount, 0);
+
+      const paidTotal = state.deals
+        .filter(deal => deal.paid)
+        .reduce((sum, deal) => sum + deal.amount, 0);
+
+      byId("due-total").textContent = rubles.format(unpaidTotal);
+      byId("unpaid-total").textContent = rubles.format(unpaidTotal);
+      byId("paid-total").textContent = rubles.format(paidTotal);
+
+      if (!state.deals.length) {
+        dealList.textContent = "Сделок пока нет.";
+        dealList.className = "list empty-state";
+        return;
+      }
+
+      dealList.className = "list";
+
+      state.deals.forEach(deal => {
+        const status = deal.paid ? "Оплачено" : "Ожидается оплата";
+
+        addEntry(
+          dealList,
+          `${deal.title} · ${rubles.format(deal.amount)}`,
+          status,
+          [
+            {
+              label: deal.paid ? "Вернуть в ожидание" : "Отметить оплату",
+              onClick: () => {
+                deal.paid = !deal.paid;
+                saveState();
+              }
+            },
+            {
+              label: "Удалить",
+              onClick: () => {
+                state.deals = state.deals.filter(item => item.id !== deal.id);
+                saveState();
+              }
+            }
+          ]
+        );
+      });
+    }
+
+    function render() {
+      byId("channel-label").textContent =
+        state.channel || "Канал не добавлен";
+
+      renderDrafts();
+      renderDeals();
+    }
+
+    const channelForm = byId("channel-form");
+    channelForm.elements.channel.value = state.channel;
+
+    channelForm.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const field = event.currentTarget.elements.channel;
+      const channelName = field.value.trim().replace(/^@+/, "");
+
+      if (!/^[A-Za-z0-9_]{1,32}$/.test(channelName)) {
+        showNotice("Проверь имя канала: используй латинские буквы, цифры и знак подчёркивания.");
+        return;
+      }
+
+      state.channel = `@${channelName}`;
+      field.value = state.channel;
+      saveState();
+    });
+
+    byId("draft-form").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const text = form.elements.text.value.trim();
+
+      if (!text) {
+        showNotice("Сначала добавь текст черновика.");
+        return;
+      }
+
+      state.drafts.unshift({
+        id: makeId(),
+        text,
+        createdAt: Date.now()
+      });
+
+      form.reset();
+      saveState();
+    });
+
+    byId("deal-form").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const form = event.currentTarget;
+      const title = form.elements.title.value.trim();
+      const amount = Number(form.elements.amount.value);
+
+      if (
+        !title ||
+        !Number.isSafeInteger(amount) ||
+        amount < 1 ||
+        amount > 100000000
+      ) {
+        showNotice("Проверь название сделки и сумму.");
+        return;
+      }
+
+      state.deals.unshift({
+        id: makeId(),
+        title,
+        amount,
+        paid: false,
+        createdAt: Date.now()
+      });
+
+      form.reset();
+      saveState();
+    });
+
+    document.querySelectorAll("nav [data-page]").forEach(button => {
+      button.addEventListener("click", () => {
+        setPage(button.dataset.page);
+      });
+    });
+
+    document.querySelectorAll("[data-open-page]").forEach(button => {
+      button.addEventListener("click", () => {
+        setPage(button.dataset.openPage);
+      });
+    });
+
+    byId("new-post-button").addEventListener("click", () => {
+      setPage("posts");
+      window.setTimeout(() => {
+        byId("draft-form").elements.text.focus();
+      }, 100);
+    });
+
+    render();
+  </script>
+</body>
+</html>
